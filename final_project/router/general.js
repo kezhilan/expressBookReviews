@@ -50,8 +50,25 @@ public_users.get('/author/:author', function (req, res) {
 
 // Get all books based on title
 public_users.get('/title/:title', function (req, res) {
-  //Write your code here
-  return res.status(300).json({ message: "Yet to be implemented" });
+  const title = req.params.title;
+  const bookKeys = Object.keys(books);
+  const matchingBooks = [];
+
+  bookKeys.forEach((key) => {
+    if (books[key].title === title) {
+      matchingBooks.push({
+        isbn: key,
+        author: books[key].author,
+        reviews: books[key].reviews
+      });
+    }
+  });
+
+  if (matchingBooks.length > 0) {
+    return res.status(200).json({ booksbytitle: matchingBooks });
+  } else {
+    return res.status(404).json({ message: "No books found with this title" });
+  }
 });
 
 //  Get book review
